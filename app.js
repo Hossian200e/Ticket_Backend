@@ -7,11 +7,14 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-const ticketRoutes = require("./routes/ticketRoutes");
-app.use("/api/tickets", ticketRoutes);
+// ✅ import route
+const loginRoutes = require("./layout/login/loginRouth");
+
+// ✅ use route
+app.use("/api", loginRoutes);
 
 app.get("/", (req, res) => {
-  res.send("Ticket Backend API Running...");
+  res.send("Ticket Backend Running...");
 });
 
 const PORT = process.env.PORT || 5000;
